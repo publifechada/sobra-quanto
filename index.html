@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sobra Quanto para lojistas</title>
-<meta name="description" content="Descubra até quanto você pode dar de desconto sem vender no prejuízo. Teste grátis com uma peça da sua loja.">
+<meta name="description" content="Descubra quanto subir em uma peça para cobrir o desconto que você dá em outra. Teste grátis com os preços da sua loja.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:light;--sol:#ffd21a;--pt:#17140a;--verm:#b3140f}
@@ -17,7 +17,7 @@ input,button{font:inherit;color:inherit}button{cursor:pointer}img,video{display:
 </style></head><body>
 <style>
 .top{background:var(--sol)}.logo{font-size:19px;font-weight:900;font-stretch:115%}
-.top h1{font-size:clamp(36px,6vw,62px);line-height:1;font-weight:900;font-stretch:88%;letter-spacing:-.01em;margin:16px 0 26px;max-width:17ch;text-wrap:balance}
+.top h1{font-size:clamp(36px,6vw,62px);line-height:1;font-weight:900;font-stretch:88%;letter-spacing:-.01em;margin:16px 0 26px;max-width:17ch;text-wrap:balance}.top .sb{font-size:20px;font-weight:600;max-width:44ch;margin:-12px 0 26px}.dd{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}.gr{font-size:20px;font-weight:850;margin-bottom:8px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
 .cs label{display:block;font-weight:700;margin-bottom:5px}
 .cs input[inputmode]{width:100%;height:54px;border:2px solid var(--pt);border-radius:10px;background:#fff;padding:0 14px;font-size:19px;margin-bottom:16px}
@@ -32,14 +32,15 @@ input,button{font:inherit;color:inherit}button{cursor:pointer}img,video{display:
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top"><div class="in"><p class="logo">Sobra Quanto</p>
-<h1>Até quanto dá para dar de desconto sem pagar para vender?</h1>
+<h1>Dê desconto e mantenha o seu lucro</h1><p class="sb">Descubra quanto subir em uma peça para cobrir o desconto que você dá em outra.</p>
 <div class="duo"><form class="cs" id="f">
-<label for="custo">Quanto você pagou na peça, com frete (R$)</label><input id="custo" inputmode="decimal" autocomplete="off" value="35">
-<label for="preco">Por quanto você vende (R$)</label><input id="preco" inputmode="decimal" autocomplete="off" value="79,90">
+<p class="gr">Peça que vai ter desconto</p><div class="dd"><div><label for="custo">Custo (R$)</label><input id="custo" inputmode="decimal" autocomplete="off" value="35"></div><div><label for="preco">Preço (R$)</label><input id="preco" inputmode="decimal" autocomplete="off" value="79,90"></div></div>
+<label for="qtd">Quantas você vende por mês</label><input id="qtd" inputmode="numeric" autocomplete="off" value="20">
 <div class="ds"><label for="desc">Desconto que o cliente pede</label><output id="dO" for="desc">20%</output></div><input type="range" id="desc" min="0" max="70" value="20">
-<button class="bt" type="submit">Ver quanto sobra</button>
-<p class="nota">Teste grátis, sem cadastro. Os valores acima são um exemplo: troque pelos da sua peça.</p></form>
-<div class="tag" id="tag" tabindex="-1" aria-live="polite"><p id="tT"></p><strong id="tV"></strong><p id="tS"></p><div class="fat" id="fat" aria-hidden="true"></div><ul id="leg"></ul><p class="fala" id="fala"></p><p class="nota">Conta estimada, no parcelado: 20% para contas fixas, 6% de imposto, 8% de taxa do cartão e 3% de comissão. Na sua loja pode ser diferente.</p></div>
+<p class="gr">Outra peça que vende bem</p><div class="dd"><div><label for="preco2">Preço (R$)</label><input id="preco2" inputmode="decimal" autocomplete="off" value="149,90"></div><div><label for="qtd2">Vendas por mês</label><input id="qtd2" inputmode="numeric" autocomplete="off" value="40"></div></div>
+<button class="bt" type="submit">Ver quem paga o desconto</button>
+<p class="nota">Teste grátis, sem cadastro. Os valores acima são um exemplo: troque pelos da sua loja.</p></form>
+<div class="tag" id="tag" tabindex="-1" aria-live="polite"><p id="tT"></p><strong id="tV"></strong><p id="tS"></p><p class="nota"><b>Para onde vai a peça com desconto</b></p><div class="fat" id="fat" aria-hidden="true"></div><ul id="leg"></ul><p class="fala" id="fala"></p><p class="nota">A conta vale se a outra peça continuar vendendo a mesma quantidade. Estimativa no parcelado: 20% para contas fixas, 6% de imposto, 8% de taxa do cartão e 3% de comissão. Na sua loja pode ser diferente.</p></div>
 </div></div></header>
 <style>
 .vid{background:var(--verm);color:#fff}.vid .in{display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(26px,6vw,80px);align-items:center}
@@ -50,13 +51,13 @@ input,button{font:inherit;color:inherit}button{cursor:pointer}img,video{display:
 .tem dl{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}.tem dt{font-weight:850;font-size:21px;line-height:1.2;border-top:2px solid var(--pt);padding-top:14px}.tem dd{margin:4px 0 18px}
 @media(max-width:760px){.vid .in,.tem dl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="vid"><div class="in"><div><h2>20% de desconto pode levar mais da metade do seu lucro</h2><p>A peça continua custando o mesmo. Por isso, a maior parte do desconto sai do que sobraria para você.</p><p>Veja acontecer com uma blusa de R$ 79,90. Custos e taxas são um exemplo.</p></div>
+<section class="vid"><div class="in"><div><h2>O desconto traz o cliente. O lucro você busca em outra peça</h2><p>A blusa continua custando o mesmo, então a maior parte do desconto sai do que sobraria para você. Sabendo quanto falta, dá para recuperar.</p><p>Veja acontecer com uma blusa de R$ 79,90. Custos e taxas são um exemplo.</p></div>
 <div class="an" id="an" role="img" aria-label="Blusa de R$ 79,90: sem desconto sobram R$ 15,34, com 20% sobram R$ 5,27 e com 35% há prejuízo de R$ 2,28"></div></div></section>
 <section class="tem"><div class="in"><h2>Com a sua loja inteira dentro da conta</h2><dl>
+<div><dt>Qual peça paga o desconto</dt><dd>A ferramenta compara as peças que você salvou e mostra qual precisa subir menos para cobrir a promoção.</dd></div>
 <div><dt>As suas taxas, não uma média</dt><dd>Imposto, comissão, maquininha, aluguel e salários entram com os números reais da loja.</dd></div>
 <div><dt>O limite de cada peça</dt><dd>O maior desconto antes do prejuízo, o menor preço possível e o preço para lucrar quanto você quer.</dd></div>
-<div><dt>Pix, débito, crédito ou parcelado</dt><dd>Veja quanto muda no seu bolso conforme o cliente paga.</dd></div>
-<div><dt>Da que menos sobra para a que mais sobra</dt><dd>Salve as peças e descubra quais estão vendendo sem deixar quase nada.</dd></div></dl></div></section>
+<div><dt>Onde está o seu lucro</dt><dd>Veja as peças da que menos sobra para a que mais sobra, no Pix, débito, crédito ou parcelado.</dd></div></dl></div></section>
 <style>
 .of{background:var(--pt);color:#fff}.of .in{display:grid;grid-template-columns:1fr auto;gap:28px 60px;align-items:center}
 .of .pr{font-size:clamp(76px,13vw,138px);line-height:.9;font-weight:900;font-stretch:80%;color:var(--sol);white-space:nowrap}.of p{margin-top:12px;font-size:19px;max-width:44ch}
@@ -66,9 +67,10 @@ footer{background:var(--sol);font-size:15px}footer .in{padding-block:24px}
 #ck{position:fixed;inset:auto 12px 12px;max-width:560px;margin:auto;background:#fff;border:2px solid var(--pt);border-radius:12px;padding:14px;font-size:15px}#ck div{display:flex;gap:8px;margin-top:10px}#ck button{flex:1;min-height:44px;border:2px solid var(--pt);border-radius:8px;background:#fff;font-weight:700}
 @media(max-width:760px){.of .in{grid-template-columns:minmax(0,1fr)}.of .pr{order:-1}.of .bt{width:100%}}
 </style>
-<section class="of" id="oferta"><div class="in"><div><h2>Uma peça vendida no prejuízo já é dinheiro que não volta</h2><p>Pagamento único, sem mensalidade. Abre no celular ou no computador.</p><p>Não gostou? Peça o reembolso em até 7 dias.</p><a class="bt" id="comprar" href="#oferta">Quero usar na minha loja</a><p id="av" role="status"></p></div><p class="pr">R$ 47</p></div></section>
+<section class="of" id="oferta"><div class="in"><div><h2>Monte a promoção sabendo de onde vem o lucro</h2><p>Pagamento único, sem mensalidade. Abre no celular ou no computador.</p><p>Não gostou? Peça o reembolso em até 7 dias.</p><a class="bt" id="comprar" href="#oferta">Quero usar na minha loja</a><p id="av" role="status"></p></div><p class="pr">R$ 47</p></div></section>
 <section class="fq"><div class="in"><h2>Antes de comprar</h2><div style="margin-top:22px">
-<details open><summary>Já existem planilhas grátis. Qual a diferença?</summary><p>Existem, e algumas são boas para formar o preço. Aqui o foco é a hora do desconto: você mexe em um botão e vê na mesma tela quanto sobra e onde fica o limite.</p></details>
+<details open><summary>Já existem planilhas grátis. Qual a diferença?</summary><p>Existem, e algumas são boas para formar o preço. Aqui você vê quanto o desconto custa no mês e qual outra peça consegue cobrir esse valor.</p></details>
+<details><summary>E se a peça que subiu vender menos?</summary><p>Aí ela cobre só uma parte do desconto. Por isso a ferramenta mostra primeiro a que precisa subir menos. Quem decide se o seu cliente aceita o preço novo é você.</p></details>
 <details><summary>Preciso entender de planilha?</summary><p>Não. Você preenche os números da loja uma vez e, depois, só o custo e o preço de cada peça.</p></details>
 <details><summary>Meus números ficam com vocês?</summary><p>Não. Eles ficam guardados no aparelho em que você usa. Por isso, a lista de um celular não aparece em outro.</p></details>
 <details><summary>Serve para outro tipo de loja?</summary><p>A conta funciona para quem compra pronto e revende. Os exemplos são de roupa.</p></details>
@@ -96,8 +98,14 @@ function conta(){
  const x=ok?[['Peça e frete',c,'#17140a'],['Contas fixas',v*.2,'#8a7f5c'],['Imposto, taxa e comissão',v*.17,'#ff7a45'],...(l>0?[['Seu lucro',l,'#ffd21a']]:[])]:[],t=x.reduce((s,a)=>s+a[1],0)||1;
  $('fat').innerHTML=x.map(a=>`<i style="width:${a[1]/t*100}%;background:${a[2]}"></i>`).join('');$('leg').innerHTML=x.map(a=>`<li><i style="background:${a[2]}"></i>${a[0]}<b>${rs(a[1])}</b></li>`).join('');
  $('fala').textContent=!ok?'':max<0?`Essa peça dá prejuízo até sem desconto. O preço mínimo seria ${rs(Math.ceil(c/.63*100-1e-6)/100)}.`:l<0?`O limite dessa peça é ${max}% de desconto.`:d?`Sem desconto sobrariam ${rs(l0)}. O limite antes do prejuízo é ${max}%.`:`Você pode dar até ${max}% antes do prejuízo.`;
+ const q=num($('qtd').value),p2=num($('preco2').value),q2=num($('qtd2').value);
+ if(ok&&l>=0&&d>0&&q&&p2&&q2){
+  const novo=Math.ceil(p2+q*(e-v)/q2-.9-1e-6)+.9,pct=(novo/p2-1)*100;
+  $('tT').textContent=`Suba a outra peça de ${rs(p2)} para`;$('tV').textContent=rs(novo);$('tS').textContent=`e o desconto de ${d}% está pago.`;
+  $('fala').textContent=`Esse desconto tira ${rs(q*(e-v)*.63)} do seu lucro por mês. `+(pct>15?`Subir ${Math.round(pct)}% em uma peça só é muito. Divida entre mais peças.`:`Subindo ${rs(novo-p2)} na outra, você recupera.`);
+ }
 }
-['custo','preco','desc'].forEach(i=>$(i).addEventListener('input',conta));
+['custo','preco','desc','qtd','preco2','qtd2'].forEach(i=>$(i).addEventListener('input',conta));
 $('f').onsubmit=e=>{e.preventDefault();conta();if(num($('custo').value)&&num($('preco').value))ev('TesteFeito');$('tag').focus({preventScroll:true});$('tag').scrollIntoView({block:'center'})};
 const quadro=d=>{const v=79.9*(1-d/100),l=v*.63-35;$('an').innerHTML='<div class="h">'+rs(v)+(d>.5?'<span>-'+Math.round(d)+'%</span>':'')+'</div>'+[['Peça e frete',35,'#17140a;color:#fff'],['Contas da loja',v*.2,'#8a7f5c;color:#fff'],['Imposto, taxa, comissão',v*.17,'#ff8a55'],['Seu lucro',Math.max(0,l),'#ffd21a']].map(a=>`<div style="height:${a[1]*3.3}px;background:${a[2]}"><span>${a[1]>4?a[0]:''}</span><span>${a[1]>4?rs(a[1]):''}</span></div>`).join('')+`<b style="${l<0?'color:#ffd21a':''}"><small>${l<0?'Prejuízo por peça':'Sobra para você'}</small><br>${rs(Math.abs(l))}</b>`};
 const suave=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
