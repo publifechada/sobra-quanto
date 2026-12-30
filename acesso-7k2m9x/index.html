@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobra Quanto</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--sol:#ffd21a;--pt:#17140a;--bg:light-dark(#fff,#17140a);--ink:light-dark(#17140a,#fff6d6);--sub:light-dark(#5d573f,#c5bb95);--ln:light-dark(#d8d2bb,#474028);--cx:light-dark(#fff,#221e10);--mal:light-dark(#c8201a,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:clamp(24px,4vw,34px);line-height:1.08;font-weight:800}
+.in{max-width:1120px;margin:auto;padding:clamp(24px,4vw,52px) max(16px,4vw)}
+input,button{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #1c5bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sol);color:var(--pt)}
+.top h1{font-size:20px;font-weight:900;font-stretch:115%}
+.duo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;margin-top:18px}
+.tag{background:#fff;color:var(--pt);border-radius:26px 26px 8px 8px;padding:58px 24px 22px;position:relative;box-shadow:10px 12px 0 #d9a900}
+.tag::before{content:"";position:absolute;top:18px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--sol);box-shadow:inset 0 0 0 4px #17140a}
+.tag .nm{font-weight:700;overflow-wrap:anywhere}
+.tag .big{font-size:clamp(50px,11vw,88px);line-height:1;font-weight:900;font-stretch:80%;margin:4px 0;white-space:nowrap}
+.tag.ruim .big{color:#c8201a}
+.fatias{display:flex;height:30px;margin:16px 0 12px;border-radius:4px;overflow:hidden;background:#eee}
+.fatias i{display:block;height:100%}
+.leg{list-style:none;margin:0;padding:0;font-size:15px}
+.leg li{display:grid;grid-template-columns:14px 1fr auto;gap:9px;align-items:center;padding:3px 0}
+.leg i{width:14px;height:14px;border-radius:3px}.leg b{font-variant-numeric:tabular-nums}
+.ctl label,.ctl legend{font-weight:700;padding:0}
+.ctl fieldset{border:0;padding:0;margin:0 0 24px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pg button{background:transparent;border:2px solid #17140a;border-radius:8px;font-weight:700;padding:6px}
+.pg button[aria-pressed=true]{background:#17140a;color:#ffd21a}
+.ds{display:flex;justify-content:space-between;align-items:baseline}.ds output{font-size:30px;font-weight:900}
+#desc{width:100%;height:44px;accent-color:#17140a;margin:0}
+.fala{font-size:19px;line-height:1.35;font-weight:600;margin-top:14px}
+@media(max-width:720px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="in"><h1>Sobra Quanto</h1>
+<div class="duo">
+<div class="tag" id="tag"><p class="nm" id="tNome"></p><p>De cada peça vendida, <span id="tVerbo">sobra</span></p><p class="big" id="tLucro" aria-live="polite"></p><p id="tMargem"></p>
+<div class="fatias" id="fatias" aria-hidden="true"></div><ul class="leg" id="leg"></ul></div>
+<div class="ctl"><fieldset><legend>Como o cliente paga</legend><div class="pg" id="pg"></div></fieldset>
+<div class="ds"><label for="desc">Desconto que você dá</label><output id="descO" for="desc"></output></div>
+<input type="range" id="desc" min="0" max="70" step="1">
+<p class="fala" id="fala"></p></div>
+</div></div></header>
+<style>
+.form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px)}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.cs .w{grid-column:1/-1}
+.cs label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.cs input{width:100%;height:48px;border:2px solid var(--ln);border-radius:8px;background:var(--cx);padding:0 12px;font-size:17px}
+.cs div{align-self:end}.nota{color:var(--sub);font-size:15px;margin-top:12px}
+.bt{background:var(--sol);color:#17140a;border:0;border-radius:8px;font-weight:800;padding:12px 20px}
+.b2{background:transparent;border:2px solid var(--ln);border-radius:8px;font-weight:700;padding:8px 14px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:720px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="in form"><div><h2>A peça</h2><div class="cs" id="fPeca"></div><div class="acoes"><button class="bt" id="salvar">Salvar peça na lista</button><button class="b2" id="nova">Nova peça</button></div></div>
+<div><h2>A sua loja</h2><div class="cs" id="fLoja"></div><p class="nota" id="notaFixo"></p><p class="nota">As taxas e os valores que já vêm preenchidos são exemplos. Troque pelos da sua maquininha e confirme o imposto com o contador.</p></div></section>
+<style>
+.pr{background:var(--pt);color:#fff6d6}.pr .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pr strong{display:block;font-size:clamp(34px,5.4vw,54px);line-height:1.05;font-weight:900;font-stretch:80%;color:var(--sol)}
+:root[data-theme=dark] .pr{background:#2b2510}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pr{background:#2b2510}}
+@media(max-width:720px){.pr .in{grid-template-columns:minmax(0,1fr);gap:20px}}
+.li{list-style:none;padding:0;margin:18px 0 0;border-top:2px solid var(--ln)}
+.li li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--ln);align-items:center}
+.li b{overflow-wrap:anywhere}.li .v{font-size:24px;font-weight:900;text-align:right}.li .v.ruim{color:var(--mal)}.li small{font-size:14px;color:var(--sub)}
+.li .ac{display:flex;gap:8px;justify-content:flex-end}.li .ac button{background:none;border:0;text-decoration:underline;font-size:15px;padding:0 6px}
+#aviso{display:flex;gap:12px;align-items:center;margin-top:12px;min-height:44px}
+.pe{position:sticky;bottom:0;background:var(--sol);color:#17140a;border-top:2px solid #17140a;padding:10px 16px;display:none;justify-content:space-between;align-items:baseline;font-weight:700}
+.pe b{font-size:24px;font-weight:900}.pe.ruim b{color:#b01710}@media(max-width:720px){.pe{display:flex}}
+</style>
+<section class="pr"><div class="in"><p>Menor preço para não ter prejuízo<strong id="oMin"></strong></p><p>Preço para lucrar <span id="oMeta"></span><strong id="oSug"></strong></p><p>Maior desconto antes do prejuízo<strong id="oMax"></strong></p></div></section>
+<section class="in"><h2>Suas peças</h2><p class="nota">Da que menos sobra para a que mais sobra, com o desconto e o pagamento de cada uma. A lista fica guardada só neste aparelho. Calça e vestido são exemplos e podem ser excluídos.</p><ul class="li" id="lista"></ul><div id="aviso" role="status"></div></section>
+</main>
+<div class="pe" id="pe"><span id="peT">Sobra por peça</span><b id="peV"></b></div>
+<script>
+{
+const $=i=>document.getElementById(i),K='sobra-quanto-v1';
+const PG=[['pix','Pix ou dinheiro'],['deb','Débito'],['cre','Crédito à vista'],['par','Parcelado']];
+const FP=[['nome','Nome da peça','w'],['custo','Custo da peça (R$)'],['extra','Frete e embalagem (R$)'],['preco','Preço na etiqueta (R$)','w']];
+const FL=[['imp','Imposto (%)'],['com','Comissão (%)'],['deb','Taxa débito (%)'],['cre','Taxa crédito (%)'],['par','Taxa parcelado (%)'],['pix','Taxa Pix (%)'],['fixo','Contas fixas do mês (R$)'],['fat','Vendas do mês (R$)'],['meta','Lucro que você quer (%)','w']];
+const COR={peca:'#17140a',fixo:'#8a7f5c',taxas:'#ff7a45',com:'#4a90d9',lucro:'#ffd21a'};
+const novo=()=>({nome:'',custo:'',extra:'',preco:'',desc:0,pg:'pix'});
+let S={p:{nome:'Blusa de viscose',custo:'32',extra:'3',preco:'79,90',desc:20,pg:'par'},l:{imp:'6',com:'3',deb:'1,5',cre:'3,5',par:'8',pix:'0',fixo:'9000',fat:'45000',meta:'15'},itens:[{id:1,nome:'Calça jeans',custo:'62',extra:'3',preco:'149,90',desc:10,pg:'par'},{id:2,nome:'Vestido midi',custo:'70',extra:'4',preco:'129,90',desc:15,pg:'cre'}],ed:null};
+let undo=null;
+const num=t=>{t=String(t??'').replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return parseFloat(t)||0};
+const rs=v=>(Math.abs(v)<.005?0:v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pc=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function calc(p,l){
+ const fat=num(l.fat),fx=fat?num(l.fixo)/fat:0,cm=num(l.com)/100,tx=(num(l.imp)+num(l[p.pg]))/100;
+ const c=num(p.custo)+num(p.extra),et=num(p.preco),v=et*(1-p.desc/100),k=1-fx-cm-tx,meta=num(l.meta)/100;
+ const lucro=v*k-c,min=k>0?c/k:null,sug=k-meta>0?c/(k-meta):null;
+ return{c,et,v,fx,lucro,mg:v?lucro/v*100:0,min,sug,max:min!==null&&et?Math.floor((1-min/et)*100+1e-9):null,part:{peca:c,fixo:v*fx,taxas:v*tx,com:v*cm}};
+}
+const campos=(a,o,pre)=>a.map(([k,n,w])=>`<div class="${w||''}"><label for="${pre+k}">${n}</label><input id="${pre+k}" data-k="${k}" autocomplete="off" ${k==='nome'?'maxlength="50"':'inputmode="decimal"'} value="${esc(o[k])}"></div>`).join('');
+function salvaLocal(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function mostra(){
+ const p=S.p,r=calc(p,S.l),ok=r.c>0&&r.et>0,ruim=ok&&r.lucro<0;
+ $('tNome').textContent=p.nome||'Sua peça';$('tVerbo').textContent=ruim?'você perde':'sobra';
+ $('tLucro').textContent=ok?rs(Math.abs(r.lucro)):'R$ –';$('tag').classList.toggle('ruim',ruim);
+ $('tMargem').textContent=ok?`Vendida por ${rs(r.v)}. Isso é ${pc(Math.abs(r.mg))} do valor.`:'Preencha o custo e o preço da peça.';
+ const x=[['peca','Peça, frete e embalagem'],['fixo','Contas fixas da loja'],['taxas','Imposto e taxa do pagamento'],['com','Comissão']].map(([k,n])=>[k,n,r.part[k]]);
+ if(r.lucro>0)x.push(['lucro','Seu lucro',r.lucro]);
+ const t=x.reduce((s,a)=>s+a[2],0)||1;
+ $('fatias').innerHTML=ok?x.map(a=>`<i style="width:${a[2]/t*100}%;background:${COR[a[0]]}"></i>`).join(''):'';
+ $('leg').innerHTML=ok?x.map(a=>`<li><i style="background:${COR[a[0]]}"></i>${a[1]}<b>${rs(a[2])}</b></li>`).join(''):'';
+ $('pg').innerHTML=PG.map(([k,n])=>`<button type="button" id="pg-${k}" data-pg="${k}" aria-pressed="${p.pg===k}">${n}</button>`).join('');
+ $('desc').value=p.desc;$('descO').textContent=p.desc+'%';
+ const s0=calc({...p,desc:0},S.l).lucro,pix=calc({...p,pg:'pix'},S.l).lucro;
+ $('fala').textContent=!ok?'':r.min===null?'As porcentagens da loja passam de 100% do preço. Confira os números abaixo.':ruim?(s0<0?`Essa peça dá prejuízo até sem desconto. Precisa ser vendida por ${rs(r.min)} ou mais.`:`Com ${p.desc}% de desconto você paga para vender. O limite é ${Math.max(0,r.max)}%.`):p.desc>0?`Sem desconto sobrariam ${rs(s0)}. Você deu ${p.desc}% no preço e abriu mão de ${pc((s0-r.lucro)/s0*100)} do lucro.`:p.pg!=='pix'&&pix>r.lucro?`No Pix, a mesma peça deixaria ${rs(pix)}.`:'Mexa no desconto e veja quanto do seu lucro vai embora.';
+ $('oMin').textContent=ok&&r.min!==null?rs(Math.ceil(r.min*100-1e-6)/100):'–';$('oSug').textContent=ok&&r.sug!==null?rs(r.sug):'–';$('oMeta').textContent=pc(num(S.l.meta));
+ $('oMax').textContent=ok&&r.max!==null?(r.max>=0?r.max+'%':'Nenhum'):'–';
+ $('notaFixo').textContent=num(S.l.fat)?`De cada R$ 100 vendidos, ${rs(r.fx*100)} pagam aluguel, luz, salário e outras contas fixas.`:'Informe as vendas do mês para incluir as contas fixas.';
+ $('salvar').textContent=S.ed?'Salvar alteração':'Salvar peça na lista';
+ $('pe').classList.toggle('ruim',ruim);$('peT').textContent=ruim?'Prejuízo por peça':'Sobra por peça';$('peV').textContent=ok?rs(Math.abs(r.lucro)):'–';
+ const L=S.itens.map(i=>({i,r:calc(i,S.l)})).sort((a,b)=>a.r.lucro-b.r.lucro);
+ $('lista').innerHTML=L.length?L.map(({i,r})=>`<li><b>${esc(i.nome)}</b><span class="v ${r.lucro<0?'ruim':''}">${rs(r.lucro)}</span><small>${rs(r.v)}${i.desc?` com ${i.desc}% de desconto`:''}, ${PG.find(g=>g[0]===i.pg)[1].toLowerCase()}</small><span class="ac"><button data-ed="${i.id}" aria-label="Editar ${esc(i.nome)}">Editar</button><button data-del="${i.id}" aria-label="Excluir ${esc(i.nome)}">Excluir</button></span></li>`).join(''):'<li>Nenhuma peça salva. Preencha uma peça acima e toque em Salvar.</li>';
+ salvaLocal();
+}
+function monta(){$('fPeca').innerHTML=campos(FP,S.p,'p-');$('fLoja').innerHTML=campos(FL,S.l,'l-');mostra()}
+function avisa(t,b){$('aviso').textContent=t;if(b){const e=document.createElement('button');e.className='b2';e.textContent='Desfazer';e.onclick=()=>{if(undo)S.itens.push(undo);undo=null;avisa('');mostra()};$('aviso').append(e)}}
+$('fPeca').oninput=e=>{S.p[e.target.dataset.k]=e.target.value;mostra()};
+$('fLoja').oninput=e=>{S.l[e.target.dataset.k]=e.target.value;mostra()};
+$('desc').oninput=e=>{S.p.desc=+e.target.value;mostra()};
+$('pg').onclick=e=>{const b=e.target.closest('[data-pg]');if(b){S.p.pg=b.dataset.pg;mostra();$('pg-'+S.p.pg).focus()}};
+$('salvar').onclick=()=>{const p=S.p;if(!(num(p.custo)&&num(p.preco))){avisa('Preencha o custo e o preço antes de salvar.');$('p-custo').focus();return}
+ const d={...p,nome:p.nome.trim()||'Peça sem nome'};if(S.ed){S.itens=S.itens.map(i=>i.id===S.ed?{...d,id:S.ed}:i)}else S.itens.push({...d,id:Date.now()});
+ S.ed=null;S.p=novo();monta();avisa(`${d.nome} foi salva.`);$('lista').scrollIntoView({block:'center'})};
+$('nova').onclick=()=>{S.ed=null;S.p=novo();monta();$('p-nome').focus()};
+$('lista').onclick=e=>{const a=e.target.dataset;if(a.ed){const {id,...d}=S.itens.find(i=>i.id==a.ed);S.ed=id;S.p={...d};monta();avisa('');$('p-nome').focus()}
+ if(a.del){undo=S.itens.find(i=>i.id==a.del);S.itens=S.itens.filter(i=>i.id!=a.del);if(S.ed==a.del)S.ed=null;mostra();avisa(`${undo.nome} foi excluída.`,true)}};
+try{const g=JSON.parse(localStorage.getItem(K));if(g?.p&&g.l&&g.itens)S=g}catch(e){}
+monta();
+}
+</script></body></html>
